@@ -228,13 +228,13 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://www.riservaalpinapederobba.it/wp-content/uploads/2025/12/ALBO-PROVINCIALE-CANI-DA-TRACCIA-TREVISO-dicembre-2025-TEL.pdf"
+                    href="/documenti/albo-provinciale-cani-da-traccia-treviso-03-11-2026.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-start gap-2 text-gray-200 underline underline-offset-2 hover:text-white"
                   >
                     <FileText className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    Albo provinciale cani da traccia — Treviso, dicembre 2025 (PDF)
+                    Albo provinciale cani da traccia — Treviso, aggiornato al 3 novembre 2026 (PDF)
                   </a>
                 </li>
               </ul>
