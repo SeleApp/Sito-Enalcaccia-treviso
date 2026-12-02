@@ -12,7 +12,7 @@ type SeoConfig = {
 
 const seoByPath: Record<string, SeoConfig> = {
   "/": {
-    title: "ENAL Caccia Treviso | Associazione Provinciale",
+    title: "Enalcaccia Treviso | Associazione venatoria provinciale",
     description:
       "Sito ufficiale di ENAL Caccia Treviso: notizie, eventi, tesseramento, attività venatorie, gare cinofile, pesca e tiro in provincia di Treviso.",
   },
@@ -126,6 +126,7 @@ export function SeoManager() {
   useEffect(() => {
     const normalizedPath = location.split("?")[0].replace(/\/$/, "") || "/";
     const isNewsDetail = normalizedPath.startsWith("/news/");
+    if (isNewsDetail) return; // NewsDetailPage owns article metadata.
     const config =
       seoByPath[normalizedPath] ??
       (isNewsDetail
@@ -137,6 +138,7 @@ export function SeoManager() {
             title: "ENAL Caccia Treviso",
             description:
               "Sito ufficiale di ENAL Caccia Treviso: notizie, eventi, tesseramento e attività associative.",
+            noindex: true,
           });
 
     const canonicalUrl = `${SITE_URL}${normalizedPath === "/" ? "" : normalizedPath}`;
