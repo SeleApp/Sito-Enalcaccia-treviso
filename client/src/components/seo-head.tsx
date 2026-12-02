@@ -11,21 +11,21 @@ interface SEOHeadProps {
   structuredData?: object;
 }
 
-const SITE_URL = "https://enalcaccia-treviso.replit.app";
+const SITE_URL = "https://www.enalcacciatv.it";
 
 export function SEOHead({ 
   title, 
   description, 
   keywords = "caccia, pesca, tiro, enalcaccia, treviso, tessere, gare, cinofilia",
   type = 'website',
-  image = '/og-image.jpg',
+  image = '/attached_assets/logo-enalcaccia-treviso.png?v=20260307',
   url,
   noIndex = false,
   structuredData,
 }: SEOHeadProps) {
   useEffect(() => {
     const normalizedUrl = url || (typeof window !== "undefined" ? `${SITE_URL}${window.location.pathname}` : SITE_URL);
-    const normalizedImage = image.startsWith("http") ? image : `${SITE_URL}${image.startsWith("/") ? image : `/${image}`}`;
+    const normalizedImage = /^(data:|blob:)/i.test(image) || /\.pdf(?:[?#]|$)/i.test(image) ? `${SITE_URL}/attached_assets/logo-enalcaccia-treviso.png?v=20260307` : image.startsWith("https://") ? image : `${SITE_URL}${image.startsWith("/") ? image : `/${image}`}`;
 
     // Aggiorna il title della pagina
     document.title = `${title} | ENAL Caccia Treviso`;
@@ -52,7 +52,7 @@ export function SEOHead({
     updateMetaTag('twitter:title', `${title} | ENAL Caccia Treviso`);
     updateMetaTag('twitter:description', description);
     updateMetaTag('twitter:image', normalizedImage);
-    updateMetaTag('robots', noIndex ? 'noindex,nofollow' : 'index,follow');
+    updateMetaTag('robots', noIndex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large');
     
     // Schema.org structured data
     const defaultStructuredData = {
@@ -64,22 +64,13 @@ export function SEOHead({
       "logo": `${SITE_URL}/attached_assets/logo-enalcaccia-treviso.png?v=20260307`,
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Via della Caccia, 123",
+        "streetAddress": "Via Cattaneo 28",
         "addressLocality": "Treviso",
         "postalCode": "31100",
         "addressRegion": "TV",
         "addressCountry": "IT"
       },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+39-0422-123456",
-        "contactType": "customer service",
-        "email": "info@enalcaccia-veneto.it"
-      },
-      "sameAs": [
-        "https://www.enalcaccia.it",
-        "https://www.regione.veneto.it"
-      ]
+      "sameAs": ["https://www.enalcaccia.it"]
     };
 
     const pathName = normalizedUrl.replace(SITE_URL, "") || "/";
@@ -106,7 +97,7 @@ export function SEOHead({
       : undefined;
 
     if (structuredData) {
-      updateStructuredData(structuredData);
+      updateStructuredData(breadcrumbStructuredData ? [structuredData, breadcrumbStructuredData] : structuredData);
     } else if (breadcrumbStructuredData) {
       updateStructuredData([defaultStructuredData, breadcrumbStructuredData]);
     } else {
